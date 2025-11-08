@@ -9,10 +9,10 @@ ChartJS.register(Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale)
 const { totalIncome, totalExpense } = useFinanceStore()
 
 const chartData = computed(() => ({
-  labels: ['Income', 'Expenses', 'Net Balance'],
+  labels: ['Total Income', 'Total Expenses', 'Net Balance'],
   datasets: [
     {
-      label: 'Amount ($)',
+      label: 'Amount (NGN)',
       backgroundColor: ['#10B981', '#EF4444', '#3B82F6'], // Green, Red, Blue
       data: [totalIncome.value, totalExpense.value, totalIncome.value - totalExpense.value]
     }
@@ -28,14 +28,38 @@ const chartOptions = {
     },
     title: {
       display: true,
-      text: 'Income vs. Expense Summary'
+      text: 'Summary: Income vs. Expense'
+    },
+    tooltip: {
+      callbacks: {
+        label: function(context) {
+          let label = context.dataset.label || '';
+          if (label) {
+            label += ': ';
+          }
+          if (context.parsed.y !== null) {
+            label += new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(context.parsed.y);
+          }
+          return label;
+        }
+      }
+    }
+  },
+  scales: {
+    y: {
+      beginAtZero: true,
+      ticks: {
+        callback: function(value) {
+          return new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 }).format(value);
+        }
+      }
     }
   }
 }
 </script>
 
 <template>
-  <div class="bg-white p-6 rounded-lg shadow-md h-80">
+  <div class="bg-white p-6 rounded-lg shadow-xl h-72">
     <Bar :data="chartData" :options="chartOptions" />
   </div>
 </template>

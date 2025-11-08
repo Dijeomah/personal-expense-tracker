@@ -1,6 +1,9 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useFinanceStore } from '@/store/useFinanceStore'
+import { useCurrencyFormatter } from '@/composables/useCurrencyFormatter'
+const { formatCurrency } = useCurrencyFormatter()
+
 
 const { transactions, categories } = useFinanceStore()
 
@@ -178,7 +181,7 @@ const exportToCSV = () => {
               class="px-6 py-4 whitespace-nowrap text-sm font-medium"
               :class="getCategoryType(t.category) === 'income' ? 'text-green-600' : 'text-red-600'"
           >
-            {{ getCategoryType(t.category) === 'income' ? '+' : '-' }}${{ t.amount.toFixed(2) }}
+            {{ getCategoryType(t.category) === 'income' ? '+' : '-' }}{{ formatCurrency(t.amount).replace('₦', '') }}
           </td>
           <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 max-w-xs truncate">{{ t.notes }}</td>
         </tr>
