@@ -3,7 +3,7 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
-    base: '/personal-finance-tracker/',
+    base: '/personal-expense-tracker/',
     plugins: [vue()],
     resolve: {
         alias: {
