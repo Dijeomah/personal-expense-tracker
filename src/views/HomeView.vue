@@ -1,4 +1,4 @@
-<script setup>
+<script setup xmlns="http://www.w3.org/1999/html">
 import { computed } from 'vue' // Import computed if not already present
 import TransactionForm from '@/components/TransactionForm.vue'
 import TransactionList from '@/components/TransactionList.vue'
@@ -51,6 +51,7 @@ const netBalance = computed(() => totalIncome.value - totalExpense.value);
 
       <div class="lg:col-span-2">
         <ChartComponent />
+        <br>
         <TransactionList />
       </div>
     </div>
